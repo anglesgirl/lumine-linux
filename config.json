@@ -1,0 +1,337 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local-dns"
+      },
+      {
+        "type": "https",
+        "tag": "gateway-doh",
+        "server": "2bs3lpjxpv.cloudflare-gateway.com",
+        "server_port": 443,
+        "path": "/dns-query",
+        "tls": {
+          "enabled": true,
+          "server_name": "2bs3lpjxpv.cloudflare-gateway.com"
+        },
+        "domain_resolver": "local-dns"
+      }
+    ],
+    "rules": [
+      {
+        "domain_suffix": [
+          "maps.wikimedia.org",
+          "upload.wikimedia.org"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 185.15.58.240"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "wikimedia.org",
+          "wikipedia.org",
+          "wiktionary.org",
+          "wikiversity.org",
+          "wikivoyage.org",
+          "wikisource.org",
+          "wikinews.org",
+          "wikidata.org",
+          "mediawiki.org",
+          "wikifunctions.org",
+          "wikibooks.org",
+          "wikiquote.org"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 185.15.58.224"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "vercel.app"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 64.29.17.1"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "threads.com",
+          "cdninstagram.com",
+          "instagram.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 57.144.74.192"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "x.com",
+          "video.twimg.com",
+          "abs.twimg.com",
+          "pbs.twimg.com",
+          "i.pximg.net",
+          "s.pximg.net",
+          "pixiv.net",
+          "api.booth.pm",
+          "cloudflare.com",
+          "cloudflare-gateway.com",
+          "cloudflare-dns.com",
+          "one.one.one.one",
+          "workers.dev",
+          "pages.dev"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 104.21.3.221"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "api.github.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 20.207.73.85"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "codeload.github.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 20.207.73.88"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "uploads.github.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 4.237.22.36"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "pages.github.com",
+          "docs.github.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 146.75.48.133"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "patch-diff.githubusercontent.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 20.207.73.82"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "objects-origin.githubusercontent.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 140.82.113.22"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "github.io",
+          "githubusercontent.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 146.75.48.133"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "github.com",
+          "gist.github.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 20.207.73.82"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "abs-0.twimg.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 146.75.48.159"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "video.pscp.tv"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 146.75.34.164"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "platform.twitter.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 146.75.120.157"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "zws5.web.telegram.org",
+          "zws5-1.web.telegram.org"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 149.154.170.200"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "telegram.org",
+          "telegram.me",
+          "t.me"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 149.154.161.145"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "nytimes.com",
+          "nyt.com"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 199.232.137.164"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "archive.org"
+        ],
+        "action": "predefined",
+        "answer": [
+          "*. 300 IN A 207.241.225.120"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "googlevideo.com"
+        ],
+        "server": "gateway-doh",
+        "strategy": "prefer_ipv6"
+      },
+      {
+        "domain_suffix": [
+          "githubassets.com",
+          "githubusercontent.com"
+        ],
+        "server": "gateway-doh",
+        "strategy": "prefer_ipv4"
+      }
+    ],
+    "final": "gateway-doh",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "address": [
+        "172.18.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "mtu": 1500,
+      "auto_route": true,
+      "dns_mode": "hijack",
+      "route_exclude_address": [
+        "192.168.0.0/16",
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "fc00::/7"
+      ]
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "final": "direct",
+    "default_domain_resolver": "gateway-doh",
+    "rules": [
+      {
+        "domain_suffix": [
+          "imp.pixiv.net",
+          "collector.github.com"
+        ],
+        "action": "reject"
+      },
+      {
+        "domain_suffix": [
+          ".cn",
+          "bing.com",
+          "bing.net",
+          "microsoft.com",
+          "microsoftonline.com",
+          "live.com",
+          "msn.com",
+          "skype.com",
+          "office.com",
+          "office.net",
+          "mozilla.com",
+          "mozilla.net",
+          "mozilla.org",
+          "firefox.com",
+          "mozgcp.net",
+          "ocsp-certum.com",
+          "ocsp.sectigo.com",
+          "ocsp.digicert.com",
+          "ocsp.digicert.cn",
+          "ocsps.ssl.com",
+          "amazontrust.com",
+          "ocsp.comodoca.com",
+          "o.pki.goog",
+          "safebrowsing.googleapis.com",
+          "dl.google.com",
+          "chomium.org"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "action": "route",
+        "outbound": "direct",
+        "tls_fragment": true,
+        "tls_record_fragment": true
+      }
+    ]
+  }
+}
